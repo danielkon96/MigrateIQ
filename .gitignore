@@ -1,0 +1,42 @@
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+bin/
+obj/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test output and caches
+coverage/
+.pytest_cache/
+.next/
+
+# Local IDE state
+.vs/
+.idea/
+*.user
+*.suo
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -54,13 +54,16 @@ class RetailPrices:
     def __init__(self, session=None):
         self.session = session or requests.Session()
         self.cache: dict[tuple, list[dict]] = {}
+        self.retrieved: dict[tuple, str] = {}
 
     def items(self, sku: str, region: str, currency: str) -> list[dict]:
         if not re.fullmatch(r"Standard_D[0-9]+s_v5", sku) or region != "eastus" or currency != "USD":
             raise ValueError("Unsupported pricing request")
         key = (sku, region, currency)
         if key in self.cache:
-            return self.cache[key]
+            age = (datetime.now(timezone.utc) - datetime.fromisoformat(self.retrieved[key])).total_seconds()
+            if age < config("assessment-defaults")["price_max_age_hours"] * 3600:
+                return self.cache[key]
         query = {"$filter": f"armRegionName eq '{region}' and armSkuName eq '{sku}'",
                  "currencyCode": currency, "api-version": "2023-01-01-preview"}
         url = URL + "?" + urlencode(query)
@@ -68,6 +71,7 @@ class RetailPrices:
         for _ in range(config("assessment-defaults")["max_price_pages"]):
             if not url:
                 self.cache[key] = items
+                self.retrieved[key] = datetime.now(timezone.utc).isoformat()
                 return items
             parsed = urlparse(url)
             if parsed.scheme != "https" or parsed.netloc != "prices.azure.com" or parsed.path != "/api/retail/prices":
@@ -100,4 +104,6 @@ class RetailPrices:
             return {"rate": None, "reason": "Unsupported target/OS"}
         if scenario == "AHB" or (os == "windows" and scenario != "PAYG"):
             return {"rate": None, "reason": "License/benefit composition not verified; unpriced"}
-        return match_rate(self.items(sku, region, currency), sku, os, scenario, region, currency)
+        matched = match_rate(self.items(sku, region, currency), sku, os, scenario, region, currency)
+        matched["retrieved"] = self.retrieved[(sku, region, currency)]
+        return matched

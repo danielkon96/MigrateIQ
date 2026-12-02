@@ -4,7 +4,7 @@ Python 3.11 is required. From the workspace in PowerShell:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -c requirements-dev.lock -e ".[dev]"
 Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m pytest -q
 ```

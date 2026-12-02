@@ -1,5 +1,6 @@
 import io
 import json
+from decimal import Decimal
 
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
@@ -11,6 +12,10 @@ def inert(value):
     if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@", "\t", "\r", "\n")):
         return "'" + value
     return value
+
+
+def numeric(value):
+    return Decimal(value) if value is not None else None
 
 
 def sheet(workbook, name, headers, rows, revision):
@@ -27,6 +32,10 @@ def sheet(workbook, name, headers, rows, revision):
     for column in ws.columns:
         letter = column[0].column_letter
         ws.column_dimensions[letter].width = min(60, max(14, max(len(str(c.value or "")) for c in column) + 2))
+    money_columns = {"Cost Scenarios": (4,), "Totals": (2,), "Measured Comparison": (3, 4, 5)}
+    for row in ws.iter_rows(min_row=3):
+        for column in money_columns.get(name, ()):
+            row[column - 1].number_format = '#,##0.00'
     return ws
 
 
@@ -69,15 +78,15 @@ def render(view: dict) -> bytes:
           [(name, line["workload"], line["sku"], line["rate_evidence"], line["included"], line["excluded"])
            for name, line in all_lines], rev)
     sheet(wb, "Cost Scenarios", ["Scenario", "VM", "Wave", "Compute USD per month", "Price state"],
-          [(name, line["workload"], line["wave"], line["amount"],
+          [(name, line["workload"], line["wave"], numeric(line["amount"]),
             "priced" if line["amount"] is not None else "unknown - not zero") for name, line in all_lines], rev)
     sheet(wb, "Totals", ["Scenario", "Compute subtotal USD", "Complete compute scope", "Priced", "Unpriced", "Wave subtotals"],
-          [(name, scenario["totals"]["subtotal"], scenario["totals"]["complete"],
+          [(name, numeric(scenario["totals"]["subtotal"]), scenario["totals"]["complete"],
             scenario["totals"]["priced"], scenario["totals"]["unpriced"], scenario["totals"]["waves"])
            for name, scenario in rev["costs"]["scenarios"].items()], rev)
     if rev["costs"]["comparisons"]:
         sheet(wb, "Measured Comparison", ["Scenario", "VMs", "Allocated USD", "Right-sized USD", "Delta USD", "Scope"],
-              [(c["scenario"], c["count"], c["allocated"], c["right_sized"], c["delta"], c["scope"])
+              [(c["scenario"], c["count"], numeric(c["allocated"]), numeric(c["right_sized"]), numeric(c["delta"]), c["scope"])
                for c in rev["costs"]["comparisons"]], rev)
     sheet(wb, "Risks", ["VM", "Kind", "Severity", "Impact", "Mitigation", "Citations", "Source"],
           [(r["workload"], r["kind"], r["severity"], r["impact"], r["mitigation"], r["citations"], r["source"])

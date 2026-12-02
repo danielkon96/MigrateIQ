@@ -31,6 +31,14 @@ def create_server(store: Store, token: str, port: int = 0):
 
         def handle_action(self):
             try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 0 or length > 3 * 1048576:
+                    self.send_json(413, {"error": "Request exceeds upload limit"})
+                    return
+                self.connection.settimeout(30)
+                payload = self.rfile.read(length)
+                if len(payload) != length:
+                    raise ValueError("Incomplete HTTP request body")
                 if self.headers.get("Authorization") is None or not secrets.compare_digest(
                         self.headers["Authorization"], f"Bearer {token}"):
                     self.send_json(401, {"error": "Valid local bearer token required"})
@@ -38,13 +46,9 @@ def create_server(store: Store, token: str, port: int = 0):
                 if urlparse(self.path).path == "/health":
                     self.send_json(200, {"status": "ready", "mode": "offline-local", "cloud_verified": False})
                     return
-                length = int(self.headers.get("Content-Length", "0"))
-                if length < 0 or length > 3 * 1048576:
-                    self.send_json(413, {"error": "Request exceeds upload limit"})
-                    return
                 status, payload, mime = dispatch(api, Principal("local:architect", {"architect"}),
                                                   self.command, urlparse(self.path).path,
-                                                  self.rfile.read(length))
+                                                  payload)
                 self.send_response(status)
                 self.send_header("Content-Type", mime)
                 self.send_header("Content-Length", str(len(payload)))

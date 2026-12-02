@@ -1,0 +1,44 @@
+version: 1
+status: LOCAL_IMPLEMENTATION_WITH_LIVE_BLOCKERS
+task_order: task.md document order; six phase commits
+source_anchored_rewrite: false
+required_endpoints: []
+endpoint_probes:
+  - {method: GET, path: /health, status: 200, result: PASS}
+  - {method: POST, path: /assessments, status: 202, result: PASS}
+  - {method: GET, path: /assessments/id/status, status: 200, result: PASS}
+  - {method: POST, path: /assessments/id/run, status: 200, result: PASS}
+  - {method: GET, path: /assessments/id/review, status: 200, result: PASS}
+  - {method: GET, path: /assessments/id/pricing, status: 200, result: PASS}
+  - {method: POST, path: /assessments/id/preview, status: 200, result: PASS}
+  - {method: POST, path: /assessments/id/confirm, status: 202, result: PASS}
+  - {method: POST, path: /assessments/id/approve, status: 200, result: PASS}
+  - {method: POST, path: /assessments/id/download, status: 200, result: PASS}
+scope: authenticated loopback development server; not Teams/Entra/cloud proof
+validation:
+  command: .venv\Scripts\python.exe -m pytest -q
+  phase_1_passed: 1
+  phase_2_passed: 11
+  phase_3_passed: 14
+  phase_4_passed: 19
+  phase_5_passed: 25
+  phase_6_initial_passed: 30
+  phase_6_final_passed: 31
+  phase_6_failed: 0
+  phase_6_skipped: 0
+  final_exit_code: 0
+offline:
+  zero_network_test: tests/test_offline_demo.py
+  browser_resource_requests: 0
+  browser_filter_and_tabs: PASS
+  word_excel_readback: PASS
+  golden_evaluation: LOCAL_PASS
+warnings:
+  - severity: HIGH
+    message: Live Teams/Foundry/Search/Content Safety/Entra/Blob/Queue and full deployment gates remain blocked; local adapters are not substitutes for release acceptance.
+  - severity: HIGH
+    message: Four-tool logical/local registry is implemented; hosted Code Interpreter staging and actual Foundry provisioning are not implemented or verified.
+  - severity: HIGH
+    message: No human architect sign-off; local scripted approval is explicitly a POC simulation.
+  - severity: MEDIUM
+    message: SKU catalog needs subscription-region verification; AHB and Windows reservation license basis remain unpriced.

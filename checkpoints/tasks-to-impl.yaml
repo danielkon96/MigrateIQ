@@ -1,0 +1,65 @@
+version: 1
+mode: local-synthetic-development-and-offline-poc
+baseline:
+  specification: spec.md
+  implementation_plan: plan.md
+  task_status_source: task.md
+  constitution: plan.md Principles / Constitution Check
+requirements:
+  locally_exercised:
+    - REQ-002
+    - REQ-003
+    - REQ-004
+    - REQ-005
+    - REQ-006
+    - REQ-007
+    - REQ-008
+    - REQ-009
+    - REQ-010
+    - REQ-011
+    - REQ-012
+    - REQ-016
+    - REQ-017
+    - REQ-018
+    - REQ-019
+    - REQ-020
+    - REQ-021
+    - REQ-022
+    - REQ-026
+    - REQ-027
+    - REQ-029
+    - REQ-030
+    - REQ-032
+    - REQ-033
+    - REQ-036
+    - REQ-037
+    - REQ-040
+    - REQ-041
+  public_retail_probe:
+    - REQ-014
+  cloud_or_human_acceptance_unverified:
+    - REQ-001
+    - REQ-008
+    - REQ-013
+    - REQ-015
+    - REQ-023
+    - REQ-024
+    - REQ-025
+    - REQ-028
+    - REQ-031
+    - REQ-034
+    - REQ-035
+    - REQ-037
+    - REQ-039
+  handoff_documented:
+    - REQ-031
+    - REQ-038
+evidence:
+  tests: tests/
+  golden: evals/acceptance.json
+  acceptance: docs/acceptance.md
+  runtime_report: docs/runtime-validation-report.md
+completion:
+  cloud_release: BLOCKED
+  human_architect_review: NOT_PERFORMED
+  no_unchecked_task_claimed_complete: true

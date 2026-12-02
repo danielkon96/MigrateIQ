@@ -23,6 +23,11 @@ def dispatch(api: AssessmentAPI, actor: Principal, method: str, path: str, body:
     if len(parts) != 3 or parts[0] != "assessments":
         return reply(404, {"error": "Route not found"})
     _, aid, action = parts
+    if method == "POST" and action in ("preview", "approve", "download"):
+        if type(data.get("revision")) is not int or data["revision"] < 1:
+            raise ValueError("revision must be a positive integer")
+    if action == "download" and "final" in data and type(data["final"]) is not bool:
+        raise ValueError("final must be a boolean")
     if method == "GET" and action == "status":
         return reply(200, api.status(actor, aid))
     if method == "GET" and action == "review":

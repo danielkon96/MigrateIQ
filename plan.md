@@ -1,7 +1,7 @@
 # MigrateIQ - Three-Week Implementation Plan
 
 **Created:** 2026-12-01  
-**Status:** Proposed; implementation has not started  
+**Status:** Baseline plan retained below. Local implementation and offline POC are now available; live feasibility, provisioning and managed-service acceptance remain blocked. See task.md and docs/acceptance.md for authoritative execution evidence.  
 **Specification:** [spec.md](spec.md)  
 **Task status checklist:** [task.md](task.md)  
 **Input design:** Architecture and reference flow in the supplied MigrateIQ concept

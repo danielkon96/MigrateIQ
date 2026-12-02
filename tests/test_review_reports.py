@@ -1,5 +1,6 @@
 import io
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
 
 import pytest
 from docx import Document
@@ -30,6 +31,10 @@ def test_full_review_approval_override_and_consistent_reports(tmp_path):
     workbook = load_workbook(io.BytesIO(api.download(actor, aid, 1, "xlsx")))
     assert workbook["Overview"]["B2"].value == 1
     assert len(workbook.sheetnames) >= 11
+    amounts = [row[3].value for row in workbook["Cost Scenarios"].iter_rows(min_row=3)
+               if row[0].value == "PAYG"]
+    assert all(isinstance(amount, (int, float)) for amount in amounts)
+    assert sum(Decimal(str(amount)) for amount in amounts) == Decimal(str(workbook["Totals"]["B3"].value))
     preview = api.preview(actor, aid, 1, {"kind": "wave", "workloads": ["vm-001"],
                                         "value": 3, "reason": "ERP maintenance window"})
     assert set(preview["affected"]) >= {"vm-001", "vm-002", "vm-003", "vm-005"}
@@ -43,6 +48,10 @@ def test_full_review_approval_override_and_consistent_reports(tmp_path):
     assert revised.waves["assignments"]["vm-001"] == 3
     assert revised.waves["assignments"]["vm-005"] == 4
     assert revised.audit[-1]["actor"] == actor.subject
+    assert revised.audit[-1]["before"]["vm-001"] == 1
+    assert revised.audit[-1]["after"]["vm-001"] == 3
+    assert revised.audit[-1]["before"]["vm-005"] == 2
+    assert revised.audit[-1]["after"]["vm-005"] == 4
     api.approve(actor, aid, 2)
     wb2 = load_workbook(io.BytesIO(api.download(actor, aid, 2, "xlsx")))
     assert wb2["Overview"]["B2"].value == 2

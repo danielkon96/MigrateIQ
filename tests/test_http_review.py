@@ -6,6 +6,7 @@ def test_preview_confirmation_reapproval_and_binary_download(http_api):
     aid = session.post(base + "/assessments", json=submission(), timeout=5).json()["assessment_id"]
     url = f"{base}/assessments/{aid}"
     assert session.post(url + "/run", timeout=30).status_code == 200
+    assert session.post(url + "/approve", json={"revision": True}, timeout=5).status_code == 400
     assert session.post(url + "/approve", json={"revision": 1}, timeout=30).status_code == 200
     change = {"kind": "wave", "workloads": ["vm-001"], "value": 3, "reason": "ERP demo"}
     preview = session.post(url + "/preview", json={"revision": 1, "change": change}, timeout=5).json()

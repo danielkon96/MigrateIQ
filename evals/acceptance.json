@@ -1,0 +1,25 @@
+{
+  "version": "2026-12-01-v1",
+  "fixture_version": "1",
+  "local": {
+    "accepted": 300,
+    "dispositions": 300,
+    "strategy_coverage": 300,
+    "measured_both": 299,
+    "draft_max_seconds": 1800,
+    "override_max_seconds": 300,
+    "approved_revision": 2,
+    "required_risks": ["lifecycle-os", "lifecycle-sql", "oversizing", "coupling"],
+    "unknown_price_is_null": true,
+    "exact_tool_names": ["code_interpreter", "pricing", "knowledge_search", "report"]
+  },
+  "architect_review": {
+    "status": "NOT_PERFORMED",
+    "criteria": ["rationale quality", "guidance relevance and lifecycle date accuracy", "dependency schedule practicality", "target performance and license validation", "readability of both documents"],
+    "rule": "Scripted approval is never human sign-off"
+  },
+  "live_release": {
+    "status": "BLOCKED",
+    "requires": ["T002 authenticated Teams journey", "T005 approved deployment", "Foundry four-tool execution and hosted interpreter files", "Search grounding", "Azure Content Safety", "Entra identity hops", "Blob/Queue and provider cleanup", "regional quota and license verification", "actual usage cost and human architect review"]
+  }
+}

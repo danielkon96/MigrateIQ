@@ -6,6 +6,7 @@ import pytest
 from migrateiq.intake import parse_dependencies, parse_inventory
 from migrateiq.analysis.profile import profile
 from scripts.generate_synthetic_inventory import inventory_bytes
+from migrateiq.synthetic import malformed_bytes
 
 
 def test_golden_profiles_reconcile():
@@ -42,3 +43,10 @@ def test_dependency_direction_and_unknown_references():
     result = parse_dependencies(b"consumer,prerequisite,inseparable\nvm-001,absent,false\n", {"vm-001"})
     assert result.edges[0].consumer == "vm-001"
     assert result.findings and "absent" in result.findings[0]
+
+
+def test_generated_malformed_variant_matches_manifest():
+    result = parse_inventory(malformed_bytes(), "rvtools", "synthetic-malformed.csv")
+    assert len(result.workloads) == 300
+    assert len(result.dispositions) == 301
+    assert result.dispositions[-1].status == "rejected"

@@ -1,6 +1,6 @@
 # MigrateIQ - Implementation Tasks
 
-**Status:** Implementation underway. Local development is authorized by the user's fallback; live feasibility/provisioning gates remain blocked. Unchecked tasks may have local implementations but are NOT live-complete. See ASSUMPTIONS.md and docs/acceptance.md for evidence and limitations.  
+**Status:** Local implementation and the additional offline POC are tested and committed by phase. 23 independently verified outputs are checked below; 23 cloud-dependent/integration tasks remain blocked or partial, NOT complete. The user's fallback authorizes local development, not waiver of live gates. See ASSUMPTIONS.md and docs/acceptance.md.  
 **Inputs:** [Specification](spec.md), [implementation plan](plan.md).  
 **Coverage:** 41 requirements across 13 plan items.
 
@@ -135,7 +135,7 @@
 **Requirements:** REQ-026, REQ-027, REQ-028, REQ-029, REQ-030, REQ-034, REQ-035, REQ-037, REQ-039, REQ-041.  
 **Prerequisites:** P2.2, P2.3, P5.2.
 
-- [ ] T038 [Plan:6.1] Create `scripts/evaluate_assessment.py` and versioned `evals/acceptance.json` covering evidence, planted risks, calculations, constraints, consistency, and unsupported cases, with explicit architect review. Additional dependencies: none.
+- [x] T038 [Plan:6.1] Create `scripts/evaluate_assessment.py` and versioned `evals/acceptance.json` covering evidence, planted risks, calculations, constraints, consistency, and unsupported cases, with explicit architect review. Evidence: nine local golden checks pass; human architect review explicitly NOT_PERFORMED, not replaced by scripted approval.
 - [ ] T039 [Plan:6.1] Execute and record the full 300-VM journey, missing-data/outage/citation cases, duplicates, concurrent overrides, upload limits, cross-identity denial, and two isolated concurrent runs in `docs/acceptance.md`. Additional dependencies: T038.
 - [ ] T040 [Plan:6.1] Record observed injection, safety rejection, exact four-tool allowlist, retention cleanup, and telemetry-redaction results/blockers in `docs/acceptance.md`. Additional dependencies: T039.
 - [ ] T041 [Plan:6.1] Record actual draft <=30-minute and override <=5-minute results or failures, report reconciliation, planted findings, architect effort, grounding gaps, and usage costs in `docs/acceptance.md`. Additional dependencies: T039, T040.
@@ -146,8 +146,8 @@
 **Prerequisite:** P6.1; documentation drafting may begin after P1.2, but completion requires acceptance evidence.
 
 - [ ] T042 [Plan:6.2] Complete reproducible deployment/configuration/development/recovery/cleanup/teardown guidance in `README.md` and `docs/operations.md`; document manual publication and production gaps without deleting shared data. Additional dependencies: none.
-- [ ] T043 [Plan:6.2] Write `docs/demo.md` covering synthetic upload, profile, risks, waves/costs, confirmed ERP override, reapproval, and same-revision Word/Excel downloads; separate recorded-demo from live-run evidence. Additional dependencies: T042.
-- [ ] T044 [Plan:6.2] Write `docs/pilot-and-roadmap.md` separating the MVP from a consented one-partner, 2-3-assessment, 4-6-week pilot, manual effort baseline, commercial hypotheses, governance gates, and deferred roadmap. Additional dependencies: T043.
+- [x] T043 [Plan:6.2] Write `docs/demo.md` covering synthetic upload, profile, risks, waves/costs, confirmed ERP override, reapproval, and same-revision Word/Excel downloads; separate recorded-demo from live-run evidence. Evidence: reproducible offline CLI/HTML demo run, browser interaction and r2 readback pass; required live journey explicitly blocked, no live recording claimed.
+- [x] T044 [Plan:6.2] Write `docs/pilot-and-roadmap.md` separating the MVP from a consented one-partner, 2-3-assessment, 4-6-week pilot, manual effort baseline, commercial hypotheses, governance gates, and deferred roadmap. Evidence: handoff document distinguishes working local POC, blocked cloud MVP and consented pilot; no commercial claims asserted.
 
 ## Release Completion
 
@@ -157,4 +157,15 @@
 - Failures, incomplete costs, unknown evidence, and production limitations remain visible.
 - The three-week schedule remains a target, not a capacity-validated guarantee.
 
-**First task:** T001, once its operator/access prerequisites are available.
+## Additional requested offline POC
+
+- [x] Connection-free 300-VM dry run, no Azure configuration or missing-connection errors.
+- [x] Embedded HTML walkthrough with inventory search, risks, waves/costs and local downloads.
+- [x] Illustrative synthetic pricing explicitly separate from live retail; unknown AHB/license costs retained.
+- [x] ERP preview/confirmation, propagated dependency changes, approval invalidation and scripted reapproval.
+- [x] Same-revision Word/Excel r2 generated, reopened and reconciled; numeric monetary workbook cells.
+- [x] Network-forbidden automated demo, browser zero-resource-request check, 31 passing tests and phase commits.
+- [x] Ignored `.env` created; configuration template and honest remaining-cloud-work instructions provided.
+
+**Next gated work:** T002 authenticated Teams/Foundry feasibility, then T003 and approved T005 provisioning.
+Unfinished live adapters/publication are listed in docs/operations.md; values alone do not enable them.

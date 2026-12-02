@@ -40,3 +40,10 @@ coverage/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+local.settings.json
+.migrateiq/
+data/generated/
+artifacts/
+*.egg-info/
+.ruff_cache/

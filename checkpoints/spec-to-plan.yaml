@@ -1,0 +1,183 @@
+metadata:
+  generated: "2026-12-01"
+  source_spec: "spec.md"
+  target_plan: "plan.md"
+  scope: "Planning traceability only; not implementation acceptance."
+summary:
+  total_requirements: 41
+  covered_requirements: 41
+  missing_requirements: 0
+  coverage_percentage: 100.0
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Authenticated Teams use and isolation"
+    plan_mapping:
+      items: [{item_id: "1.1"}, {item_id: "5.2"}]
+  - req_id: "REQ-002"
+    req_description: "Supported inventory and dependency formats"
+    plan_mapping:
+      items: [{item_id: "1.1"}, {item_id: "2.1"}]
+  - req_id: "REQ-003"
+    req_description: "Provenance, identity, and validation"
+    plan_mapping:
+      items: [{item_id: "2.1"}]
+  - req_id: "REQ-004"
+    req_description: "Estate profiling and data coverage"
+    plan_mapping:
+      items: [{item_id: "2.1"}]
+  - req_id: "REQ-005"
+    req_description: "Dependency import and limitations"
+    plan_mapping:
+      items: [{item_id: "2.1"}, {item_id: "3.2"}]
+  - req_id: "REQ-006"
+    req_description: "Run state and visible stages and errors"
+    plan_mapping:
+      items: [{item_id: "2.2"}]
+  - req_id: "REQ-007"
+    req_description: "Explained six-R recommendations"
+    plan_mapping:
+      items: [{item_id: "3.1"}]
+  - req_id: "REQ-008"
+    req_description: "Record, guidance, and calculation citations"
+    plan_mapping:
+      items: [{item_id: "2.3"}, {item_id: "3.1"}, {item_id: "3.2"}, {item_id: "4.1"}, {item_id: "5.1"}]
+  - req_id: "REQ-009"
+    req_description: "Lifecycle, oversizing, and coupling risks"
+    plan_mapping:
+      items: [{item_id: "3.1"}]
+  - req_id: "REQ-010"
+    req_description: "Deterministic protected grouping"
+    plan_mapping:
+      items: [{item_id: "3.2"}]
+  - req_id: "REQ-011"
+    req_description: "Wave ordering and conflicts"
+    plan_mapping:
+      items: [{item_id: "3.2"}]
+  - req_id: "REQ-012"
+    req_description: "Measured sizing and allocation fallback"
+    plan_mapping:
+      items: [{item_id: "4.1"}]
+  - req_id: "REQ-013"
+    req_description: "Supported regional targets"
+    plan_mapping:
+      items: [{item_id: "1.1"}, {item_id: "4.1"}]
+  - req_id: "REQ-014"
+    req_description: "Sourced PAYG and reservation scenarios"
+    plan_mapping:
+      items: [{item_id: "1.1"}, {item_id: "4.2"}]
+  - req_id: "REQ-015"
+    req_description: "Explicit AHB eligibility and calculation basis"
+    plan_mapping:
+      items: [{item_id: "1.1"}, {item_id: "4.2"}]
+  - req_id: "REQ-016"
+    req_description: "Cost completeness and reconciliation"
+    plan_mapping:
+      items: [{item_id: "4.2"}, {item_id: "5.1"}]
+  - req_id: "REQ-017"
+    req_description: "Assumptions and no invented ROI"
+    plan_mapping:
+      items: [{item_id: "4.1"}, {item_id: "4.2"}]
+  - req_id: "REQ-018"
+    req_description: "Word business case"
+    plan_mapping:
+      items: [{item_id: "5.1"}]
+  - req_id: "REQ-019"
+    req_description: "Safe and consistent Excel workbook"
+    plan_mapping:
+      items: [{item_id: "5.1"}]
+  - req_id: "REQ-020"
+    req_description: "Confirmed and audited overrides"
+    plan_mapping:
+      items: [{item_id: "5.2"}]
+  - req_id: "REQ-021"
+    req_description: "Revision-bound approval and sharing"
+    plan_mapping:
+      items: [{item_id: "5.2"}]
+  - req_id: "REQ-022"
+    req_description: "Limitations and disclaimers"
+    plan_mapping:
+      items: [{item_id: "3.1"}, {item_id: "5.1"}, {item_id: "5.2"}]
+  - req_id: "REQ-023"
+    req_description: "Scoped storage and artifact access"
+    plan_mapping:
+      items: [{item_id: "1.2"}, {item_id: "2.2"}, {item_id: "5.1"}]
+  - req_id: "REQ-024"
+    req_description: "Entra authentication and least privilege"
+    plan_mapping:
+      items: [{item_id: "1.1"}, {item_id: "1.2"}, {item_id: "2.3"}, {item_id: "5.2"}]
+  - req_id: "REQ-025"
+    req_description: "Secret handling"
+    plan_mapping:
+      items: [{item_id: "1.2"}, {item_id: "2.3"}]
+  - req_id: "REQ-026"
+    req_description: "Synthetic 300-VM planted cases"
+    plan_mapping:
+      items: [{item_id: "1.2"}, {item_id: "2.1"}, {item_id: "6.1"}]
+  - req_id: "REQ-027"
+    req_description: "Untrusted content and constrained tools"
+    plan_mapping:
+      items: [{item_id: "2.3"}, {item_id: "6.1"}]
+  - req_id: "REQ-028"
+    req_description: "Safety and verified data boundaries"
+    plan_mapping:
+      items: [{item_id: "1.1"}, {item_id: "2.3"}, {item_id: "6.1"}]
+  - req_id: "REQ-029"
+    req_description: "Correlated and redacted observability"
+    plan_mapping:
+      items: [{item_id: "2.2"}, {item_id: "6.1"}]
+  - req_id: "REQ-030"
+    req_description: "Golden evaluation"
+    plan_mapping:
+      items: [{item_id: "6.1"}]
+  - req_id: "REQ-031"
+    req_description: "Repeatable deployment and teardown"
+    plan_mapping:
+      items: [{item_id: "1.2"}, {item_id: "6.2"}]
+  - req_id: "REQ-032"
+    req_description: "Reusable configuration and branding"
+    plan_mapping:
+      items: [{item_id: "1.2"}, {item_id: "4.2"}, {item_id: "5.1"}, {item_id: "6.2"}]
+  - req_id: "REQ-033"
+    req_description: "Bounded retries, idempotency, and concurrency"
+    plan_mapping:
+      items: [{item_id: "2.2"}, {item_id: "4.2"}, {item_id: "5.2"}]
+  - req_id: "REQ-034"
+    req_description: "Measured latency and effort goals"
+    plan_mapping:
+      items: [{item_id: "6.1"}, {item_id: "6.2"}]
+  - req_id: "REQ-035"
+    req_description: "Advisory-only permissions"
+    plan_mapping:
+      items: [{item_id: "1.1"}, {item_id: "1.2"}, {item_id: "5.2"}, {item_id: "6.1"}]
+  - req_id: "REQ-036"
+    req_description: "Curated and dated guidance"
+    plan_mapping:
+      items: [{item_id: "2.3"}, {item_id: "3.1"}]
+  - req_id: "REQ-037"
+    req_description: "Retention and deletion boundaries"
+    plan_mapping:
+      items: [{item_id: "1.2"}, {item_id: "2.2"}, {item_id: "6.1"}]
+  - req_id: "REQ-038"
+    req_description: "Pilot, GTM, and roadmap separation"
+    plan_mapping:
+      items: [{item_id: "6.2"}]
+  - req_id: "REQ-039"
+    req_description: "Four-tool agent defined as code"
+    plan_mapping:
+      items: [{item_id: "2.3"}, {item_id: "3.1"}, {item_id: "5.1"}, {item_id: "6.1"}]
+  - req_id: "REQ-040"
+    req_description: "Like-for-like versus right-sized comparison"
+    plan_mapping:
+      items: [{item_id: "4.2"}, {item_id: "5.1"}]
+  - req_id: "REQ-041"
+    req_description: "Concurrent isolated assessments"
+    plan_mapping:
+      items: [{item_id: "2.2"}, {item_id: "6.1"}]
+missing_requirements: []
+orphan_plan_items: []
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "Coverage indicates documentation traceability, not completed implementation."
+    - "Cloud capabilities, licensing, security boundaries, and delivery capacity require the explicit feasibility gates."

@@ -1,0 +1,21 @@
+{
+  "version": "2026-12-01",
+  "region": "eastus",
+  "currency": "USD",
+  "monthly_hours": 730,
+  "headroom": 0.25,
+  "minimum_vcpu": 2,
+  "minimum_memory_gib": 8,
+  "utilization_statistic": "supplied-average",
+  "max_file_bytes": 1048576,
+  "max_rows": 1000,
+  "retention_days": 7,
+  "locale": "en-US",
+  "synthetic_only": true,
+  "price_max_age_hours": 24,
+  "max_stage_attempts": 3,
+  "stage_timeout_seconds": 240,
+  "max_price_pages": 20,
+  "pricing_scope": "compute-only; SQL license, storage, network, backup, support and tax excluded",
+  "safety": "cloud requires Azure AI Content Safety; local conservative screening is not equivalent"
+}

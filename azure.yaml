@@ -1,0 +1,7 @@
+name: migrateiq
+metadata:
+  template: migrateiq-development-foundation
+infra:
+  provider: bicep
+  path: infra
+# No deployable services: full Functions/Foundry/Search/RBAC stack is gated.

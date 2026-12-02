@@ -12,6 +12,10 @@ class Principal:
     roles: frozenset[str] | set[str]
 
 
+class Unauthenticated(PermissionError):
+    """Missing or invalid credentials (HTTP 401), as opposed to an authorization denial (403)."""
+
+
 def authorize(principal: Principal, role: str):
     if not principal.subject or role not in principal.roles:
         raise PermissionError("Authenticated architect role required")
@@ -27,7 +31,7 @@ def verify_entra(token: str, tenant: str, audience: str, allowed_clients: set[st
         claims = jwt.decode(token, key.key, algorithms=["RS256"], audience=audience,
                             issuer=issuer, options={"require": ["exp", "iat", "tid", "oid", "aud", "iss"]})
     except jwt.PyJWTError as exc:
-        raise PermissionError("Invalid Entra access token") from exc
+        raise Unauthenticated("Invalid Entra access token") from exc
     if claims["tid"] != tenant or claims.get("azp") not in allowed_clients:
         raise PermissionError("Unapproved tenant or client")
     roles = set(claims.get("roles", []))

@@ -12,20 +12,26 @@ from migrateiq.storage import Conflict, Store
 class AssessmentAPI:
     """Local POC application service. Hosted provider execution is not silently emulated."""
 
-    def __init__(self, store: Store, prices: PriceProvider | None = None):
+    def __init__(self, store: Store, prices: PriceProvider | None = None, safety=None,
+                 branding: dict | None = None, limitations: list[str] | None = None,
+                 approval_reason: str = "Explicit local revision approval"):
         self.store = store
         self.prices = prices or IllustrativePrices()
-        self.safety = LocalSafety()
+        self.safety = safety or LocalSafety()
+        self.branding, self.limitations, self.approval_reason = branding, limitations, approval_reason
 
-    def start(self, actor: Principal, raw: bytes, kind: str, dependencies: bytes | None, key: str) -> str:
+    def start(self, actor: Principal, raw: bytes, kind: str, dependencies: bytes | None, key: str,
+              filename: str = "synthetic.csv") -> str:
         authorize(actor, "architect")
-        inventory = parse_inventory(raw, kind, "synthetic.csv")
+        inventory = parse_inventory(raw, kind, filename)
         if not inventory.workloads:
             raise ValueError("No accepted rows; correct input")
         self.safety.check(raw.decode("utf-8-sig"))
         dependency_model = parse_dependencies(dependencies, {w.id for w in inventory.workloads})
         revision = Revision(assessment_id="pending", owner=actor.subject, revision=1,
                             inventory=inventory, dependencies=dependency_model, assumptions=Assumptions.configured())
+        if self.limitations is not None:
+            revision.limitations = list(self.limitations)
         return self.store.create(actor.subject, key, revision, raw)
 
     def status(self, actor: Principal, aid: str) -> dict:
@@ -41,7 +47,7 @@ class AssessmentAPI:
 
     def _report(self, revision: Revision) -> Revision:
         self.safety.check(revision.model_dump_json())
-        publish.publish(self.store, revision)
+        publish.publish(self.store, revision, branding=self.branding)
         return revision
 
     def review(self, actor: Principal, aid: str) -> Revision:
@@ -65,11 +71,11 @@ class AssessmentAPI:
         if self.status(actor, aid)["status"] != "completed":
             raise ValueError("Cannot approve an incomplete run")
         self.safety.check(revision.model_dump_json())
-        approval = {"actor": actor.subject, "time": now(), "reason": "Explicit local revision approval",
+        approval = {"actor": actor.subject, "time": now(), "reason": self.approval_reason,
                     "before": "draft", "after": "approved", "revision": version}
         approved_view = revision.model_copy(deep=True)
         approved_view.audit.append(approval)
-        publish.publish(self.store, approved_view, "approved")
+        publish.publish(self.store, approved_view, "approved", self.branding)
         with self.store.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = self.store._row(db, aid, actor.subject)

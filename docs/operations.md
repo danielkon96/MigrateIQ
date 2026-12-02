@@ -2,6 +2,13 @@
 
 ## Local modes
 
+`MIGRATEIQ_MODE` selects `synthetic` or `cloud` (see README and `.env.example`; legacy value
+`local` is treated as `synthetic`). `python -m migrateiq.preflight [--live]` validates the
+selected mode. Cloud mode wires live retail pricing, Entra token validation (401 for missing
+or invalid tokens, 403 for denied access) and Azure Content Safety; none of that has been run
+against a real tenant. Storage, queue, Foundry, Search and telemetry settings are recorded
+only. `python -m migrateiq.showcase` and `python -m migrateiq.demo` never connect.
+
 `python -m migrateiq.demo` is a deterministic, connection-free POC. It does not read `.env`,
 authenticate to Azure, probe missing services or print expected connection errors. Rates are
 invented, tagged `illustrative-synthetic`, and never substitute for failed live retrieval.

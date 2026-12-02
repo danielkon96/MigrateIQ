@@ -1,14 +1,12 @@
 import json
 import os
-import secrets
-from pathlib import Path
 
 import azure.functions as func
 
-from migrateiq.api import AssessmentAPI
 from migrateiq.http import dispatch
-from migrateiq.security import Principal
-from migrateiq.storage import Conflict, Store
+from migrateiq.runtime import ConfigError, build
+from migrateiq.security import Unauthenticated
+from migrateiq.storage import Conflict
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
 
@@ -16,7 +14,7 @@ app = func.FunctionApp(http_auth_level=func.AuthLevel.ANONYMOUS)
 @app.route(route="health", methods=["GET"])
 def health(req: func.HttpRequest) -> func.HttpResponse:
     return func.HttpResponse(
-        json.dumps({"status": "development", "mode": os.getenv("MIGRATEIQ_MODE", "local"),
+        json.dumps({"status": "development", "mode": os.getenv("MIGRATEIQ_MODE", "synthetic"),
                     "cloud_verified": False}),
         mimetype="application/json",
     )
@@ -33,16 +31,16 @@ def assessment_action(req: func.HttpRequest) -> func.HttpResponse:
 
 
 def _assessment_action(req: func.HttpRequest) -> func.HttpResponse:
-    if os.getenv("MIGRATEIQ_MODE", "local") != "local":
-        return func.HttpResponse("Cloud activation gated: see feasibility register", status_code=503)
-    token = os.getenv("MIGRATEIQ_LOCAL_TOKEN", "")
-    if len(token) < 24 or not secrets.compare_digest(req.headers.get("Authorization", ""), f"Bearer {token}"):
-        return func.HttpResponse("Local bearer authentication required", status_code=401)
     try:
-        api = AssessmentAPI(Store(Path(os.getenv("MIGRATEIQ_STORE", ".migrateiq/assessments.db"))))
+        runtime = build()
+        principal = runtime.authenticate(req.headers.get("Authorization"))
         path = "assessments" + ("/" + req.route_params["rest"] if req.route_params.get("rest") else "")
-        status, data, mime = dispatch(api, Principal("local:architect", {"architect"}), req.method, path, req.get_body())
+        status, data, mime = dispatch(runtime.api(), principal, req.method, path, req.get_body())
         return func.HttpResponse(data, status_code=status, mimetype=mime)
+    except ConfigError as exc:
+        return func.HttpResponse(f"Configuration problem: {exc}", status_code=503)
+    except Unauthenticated as exc:
+        return func.HttpResponse(str(exc), status_code=401)
     except PermissionError as exc:
         return func.HttpResponse(str(exc), status_code=403)
     except Conflict as exc:

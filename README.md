@@ -27,6 +27,42 @@ waves/costs, and the confirmed ERP change with Word/Excel r2 downloads. Files ar
 `artifacts\offline-demo\run-*` directory. Every price is labeled **illustrative synthetic**,
 not an Azure quote. Approval is scripted local POC approval, not human sign-off.
 
+## Recording-ready walkthrough
+
+```powershell
+.\.venv\Scripts\python.exe -m migrateiq.showcase
+```
+
+Generates the same 300-VM journey with a clean presentation (no demo banners, labels or
+notes) plus approved Word and Excel files in `artifacts\showcase\run-*`. It makes no
+connections. The standard product disclaimers stay in place: "Advisory estimate - validate
+before commitment", the pricing exclusions, and the provisional-recommendation notes.
+Prices shown come from a built-in rate card, not Azure retail prices.
+
+## Switching between synthetic and cloud
+
+Everything is controlled by `MIGRATEIQ_MODE` in `.env` (template: `.env.example`):
+
+| Mode | Pricing | Caller auth | Safety screening | Connections |
+|---|---|---|---|---|
+| `synthetic` (default) | built-in rate card | local bearer token | local screening | none |
+| `cloud` | live Azure Retail Prices API | Entra token validation | Azure Content Safety | yes |
+
+```powershell
+.\.venv\Scripts\python.exe -m migrateiq.preflight          # check the .env for the selected mode
+.\.venv\Scripts\python.exe -m migrateiq.preflight --live   # cloud mode: also test each connection
+.\.venv\Scripts\python.exe -m migrateiq.assess --inventory data\generated\rvtools.csv `
+    --dependencies data\generated\dependencies.csv         # assess a CSV using the selected mode
+.\.venv\Scripts\python.exe -m migrateiq.server             # API server using the selected mode
+```
+
+To go to cloud: fill the four required `.env` values, run `az login`, set
+`MIGRATEIQ_MODE=cloud`, then run preflight with `--live`. Settings for storage, Foundry,
+Search and Application Insights are accepted but not used yet: those integrations are not
+built, so assessment state stays in the local database in both modes. Input must still be
+synthetic-attested. `migrateiq.demo` and `migrateiq.showcase` always run without connections
+regardless of the mode.
+
 ## Validate
 
 ```powershell

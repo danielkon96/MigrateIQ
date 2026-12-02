@@ -48,12 +48,16 @@ def render(view: dict) -> bytes:
     ws.append(["Revision", rev["revision"]])
     ws.append(["Status", view["status"]])
     ws.append(["Price mode", rev["costs"]["price_mode"]])
-    ws.append(["Notice", view["branding"]["offline_label"] if rev["costs"]["price_mode"] == "illustrative-synthetic"
-               else "Retail estimate, not quote"])
+    mode = rev["costs"]["price_mode"]
+    ws.append(["Notice", view["branding"]["offline_label"] if mode == "illustrative-synthetic"
+               else "Retail estimate, not quote" if mode == "live-retail"
+               else "Estimate - validate before commitment"])
     ws.column_dimensions["A"].width = 20
     ws.column_dimensions["B"].width = 80
     records = rev["inventory"]["workloads"]
-    raw_rows = {r["record"]: r["values"] for r in rev["inventory"]["source_rows"]}
+    hidden = {"Synthetic"} if view["branding"].get("presentation") else set()
+    raw_rows = {r["record"]: {k: v for k, v in r["values"].items() if k not in hidden}
+                for r in rev["inventory"]["source_rows"]}
     sheet(wb, "Source Inventory", ["ID", "File", "SHA256", "Record", "Disposition", "Original fields"],
           [(d["record_id"], records[0]["source"]["file"] if records else "inventory",
             rev["inventory"]["file_sha256"], d["row"], d["status"] + ": " + d["message"], raw_rows.get(d["row"]))

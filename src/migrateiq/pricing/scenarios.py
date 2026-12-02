@@ -35,6 +35,21 @@ class IllustrativePrices:
                 "reason": "Invented illustration, not Azure retail or contractual pricing"}
 
 
+class RateCardPrices(IllustrativePrices):
+    """Same deterministic rates with neutral labels, for presentations that show a rate card."""
+    mode = "rate-card-v1"
+
+    def rate(self, sku, os, scenario, region, currency) -> dict:
+        value = super().rate(sku, os, scenario, region, currency)
+        value["mode"] = self.mode
+        if value.get("rate") is not None:
+            value["source"] = "rate-card-v1"
+            value["reason"] = "Rate card estimate; not a quote"
+        else:
+            value["reason"] = "License or target basis unknown; unpriced"
+        return value
+
+
 def calculate(workloads: list[Workload], sizing: list[dict], waves: dict[str, int],
               assumptions: Assumptions, provider: PriceProvider) -> dict:
     scenarios, comparisons = {}, []
@@ -77,4 +92,6 @@ def calculate(workloads: list[Workload], sizing: list[dict], waves: dict[str, in
             "exclusions": config("assessment-defaults")["pricing_scope"],
             "limitations": ["Reservation costs amortized over 12/36 months, not usage-hour billing.",
                             "Windows RI/AHB/SQL/license and storage composition unverified.",
-                            "Retail/illustrative estimate, not quote; no ROI/TCO or negotiated discounts."]}
+                            "Retail/illustrative estimate, not quote; no ROI/TCO or negotiated discounts."
+                            if provider.mode in ("illustrative-synthetic", "live-retail") else
+                            "Estimate, not a quote; no ROI/TCO or negotiated discounts."]}

@@ -27,7 +27,8 @@ def render(view: dict) -> bytes:
     if rev["costs"]["price_mode"] == "illustrative-synthetic":
         doc.add_paragraph(brand["offline_label"], style="Subtitle")
     doc.add_heading("Executive summary", 1)
-    doc.add_paragraph(f"{len(rev['inventory']['workloads'])} synthetic workloads assessed. "
+    kind = "" if brand.get("presentation") else "synthetic "
+    doc.add_paragraph(f"{len(rev['inventory']['workloads'])} {kind}workloads assessed. "
                       "Provisional VM-level recommendations require architect validation; no migrations executed.")
     doc.add_heading("Estate profile", 1)
     table(doc, ["Measure", "Value"], [(k, v) for k, v in rev["profile"].items() if not isinstance(v, (list, dict))])
@@ -74,8 +75,12 @@ def render(view: dict) -> bytes:
         doc.add_paragraph(f"[{c['id']}] {c['title']} | {c['url']} | version {c['version']} | "
                           f"retrieved {c['retrieved']} | owner {c['owner']}. {c['passage']}")
     doc.add_heading("Review status and audit", 1)
-    doc.add_paragraph(f"{status.upper()} revision {rev['revision']}. Approval is a local POC workflow event, "
-                      "not external architect sign-off or approval to migrate. Architect controls sharing.")
+    if brand.get("presentation"):
+        doc.add_paragraph(f"{status.upper()} revision {rev['revision']}. Approval applies to this exact revision. "
+                          "The architect controls external sharing; no workload migration is performed.")
+    else:
+        doc.add_paragraph(f"{status.upper()} revision {rev['revision']}. Approval is a local POC workflow event, "
+                          "not external architect sign-off or approval to migrate. Architect controls sharing.")
     for audit in rev["audit"]:
         doc.add_paragraph(str(audit))
     section = doc.sections[0]

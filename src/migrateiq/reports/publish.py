@@ -4,8 +4,9 @@ from migrateiq.reports.view import export_view
 from migrateiq.storage import Conflict, Store
 
 
-def publish(store: Store, revision: Revision, status: str = "draft") -> list[Artifact]:
-    view = export_view(revision, status)
+def publish(store: Store, revision: Revision, status: str = "draft",
+            branding: dict | None = None) -> list[Artifact]:
+    view = export_view(revision, status, branding)
     result = []
     for kind, render in (("docx", word.render), ("xlsx", excel.render)):
         data = render(view)

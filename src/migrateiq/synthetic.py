@@ -6,7 +6,8 @@ from pathlib import Path
 from migrateiq.intake import PROFILES
 
 
-def inventory_bytes(count: int = 300, kind: str = "rvtools", missing: bool = False) -> bytes:
+def inventory_bytes(count: int = 300, kind: str = "rvtools", missing: bool = False,
+                    name_prefix: str = "synthetic-mfg") -> bytes:
     mapping = PROFILES[kind]
     fields = list(dict.fromkeys(mapping.values()))
     out = io.StringIO(newline="")
@@ -14,7 +15,7 @@ def inventory_bytes(count: int = 300, kind: str = "rvtools", missing: bool = Fal
     writer.writeheader()
     for i in range(1, count + 1):
         values = {
-            "id": f"vm-{i:03}", "name": f"synthetic-mfg-{i:03}", "vcpu": 8 if i % 3 else 16,
+            "id": f"vm-{i:03}", "name": f"{name_prefix}-{i:03}", "vcpu": 8 if i % 3 else 16,
             "memory_gib": 32 if i % 3 else 64, "storage_gib": 128,
             "os": "Windows Server 2012 R2" if i == 1 else ("Ubuntu 22.04" if i % 2 else "Windows Server 2022"),
             "application": "ERP" if i <= 3 else ("SQL" if i % 10 == 0 else "Manufacturing"),

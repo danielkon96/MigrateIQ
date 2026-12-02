@@ -6,7 +6,7 @@ from migrateiq.pricing.totals import reconcile
 from migrateiq.settings import config
 
 
-def export_view(revision: Revision, status: str) -> dict:
+def export_view(revision: Revision, status: str, branding: dict | None = None) -> dict:
     if status not in ("draft", "approved"):
         raise ValueError("Invalid report review status")
     ids = {w.id for w in revision.inventory.workloads}
@@ -30,4 +30,4 @@ def export_view(revision: Revision, status: str) -> dict:
         if amounts and sum(amounts) != Decimal(scenario["totals"]["subtotal"]):
             raise ValueError("Minor-unit reconciliation failed")
     return {"revision": revision.model_dump(mode="json"), "status": status,
-            "branding": config("report-branding"), "rounding": "ROUND_HALF_UP per line to USD cents"}
+            "branding": {**config("report-branding"), **(branding or {})}, "rounding": "ROUND_HALF_UP per line to USD cents"}

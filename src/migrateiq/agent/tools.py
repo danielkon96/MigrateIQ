@@ -1,9 +1,11 @@
 from migrateiq.analysis.profile import profile
 from migrateiq.analysis.risks import risks
 from migrateiq.analysis.waves import assign_waves
+from migrateiq.analysis.sizing import size
 from migrateiq.classification import classify
 from migrateiq.knowledge import retrieve
 from migrateiq.models import Revision
+from migrateiq.pricing.scenarios import PriceProvider, calculate
 
 
 def local_profile(revision: Revision) -> Revision:
@@ -27,3 +29,11 @@ def validate_tool_result(reference: dict, result: Revision) -> Revision:
     if (result.assessment_id, result.revision) != (reference["assessment_id"], reference["revision"]):
         raise ValueError("Tool returned wrong assessment/revision")
     return Revision.model_validate(result.model_dump())
+
+
+def local_price(revision: Revision, provider: PriceProvider) -> Revision:
+    revision.sizing = size(revision.inventory.workloads, revision.assumptions,
+                           revision.overrides.get("targets"), revision.overrides.get("strategies"))
+    revision.costs = calculate(revision.inventory.workloads, revision.sizing, revision.waves["assignments"],
+                               revision.assumptions, provider)
+    return revision

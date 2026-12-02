@@ -92,7 +92,7 @@
 **Prerequisites:** P2.1, P2.3; end-to-end integration also requires P3.2.
 
 - [ ] T023 [US3] [Plan:4.1] Create a dated, versioned regional SKU/resource catalog with OS assumptions and refresh guidance in `config/sku-catalog.json`; do not imply quota/capacity guarantees. Additional dependencies: none.
-- [ ] T024 [US3] [Plan:4.1] Implement supplied-statistic sizing, configurable headroom/minimums, resource checks, and labeled allocation-only mode in `src/migrateiq/analysis/sizing.py`. Additional dependencies: T023.
+- [x] T024 [US3] [Plan:4.1] Implement supplied-statistic sizing, configurable headroom/minimums, resource checks, and labeled allocation-only mode in `src/migrateiq/analysis/sizing.py`. Evidence: test_pricing checks measured/allocated modes, planted downsizing and invalid/undersized target denial; catalog subscription validation remains blocked.
 - [ ] T025 [US3] [Plan:4.1] Integrate validated sizing assumptions/results in `src/migrateiq/agent/tools.py`; reject unsupported targets and keep PaaS requests as unpriced follow-up recommendations. Additional dependencies: T024.
 
 ### P4.2 - Price comparable scenarios and reconcile totals
@@ -100,9 +100,9 @@
 **Requirements:** REQ-014, REQ-015, REQ-016, REQ-017, REQ-032, REQ-033, REQ-040.  
 **Prerequisites:** P2.2, P4.1.
 
-- [ ] T026 [US3] [Plan:4.2] Implement live retail-price retrieval, pagination, bounded retries, meter matching, ambiguity/staleness handling, and timestamped rate evidence in `src/migrateiq/pricing/retail.py`. Additional dependencies: none.
-- [ ] T027 [US3] [Plan:4.2] Implement verified PAYG/reservation/AHB scenarios and measured-data-only like-for-like versus right-sized comparisons in `src/migrateiq/pricing/scenarios.py`; preserve unknown eligibility/prices. Additional dependencies: T026.
-- [ ] T028 [US3] [Plan:4.2] Implement decimal arithmetic, reservation amortization, license/storage inclusion, incomplete subtotals, and minor-unit reconciliation in `src/migrateiq/pricing/totals.py`. Additional dependencies: T027.
+- [x] T026 [US3] [Plan:4.2] Implement live retail-price retrieval, pagination, bounded retries, meter matching, ambiguity/staleness handling, and timestamped rate evidence in `src/migrateiq/pricing/retail.py`. Evidence: public Linux/Windows PAYG and Linux 1/3-year rates retrieved; guard/ambiguity/staleness tests pass, actual values in docs/acceptance.md.
+- [x] T027 [US3] [Plan:4.2] Implement verified PAYG/reservation/AHB scenarios and measured-data-only like-for-like versus right-sized comparisons in `src/migrateiq/pricing/scenarios.py`; preserve unknown eligibility/prices. Evidence: Linux reservation amortization, supported PAYG and measured-only subset checks pass; AHB and Windows reservation license basis explicitly unpriced.
+- [x] T028 [US3] [Plan:4.2] Implement decimal arithmetic, reservation amortization, license/storage inclusion, incomplete subtotals, and minor-unit reconciliation in `src/migrateiq/pricing/totals.py`. Evidence: exact 1200/12 amortization, 1.01+2.02 reconciliation and unknown-wave subtotal tests pass; excluded licensing/storage never zero-filled.
 - [ ] T029 [US3] [Plan:4.2] Register the pricing action/tool in `function_app.py` and `src/migrateiq/agent/tools.py`; persist rate evidence, effective assumptions, and exclusions without zero-filling unknown costs. Additional dependencies: T028.
 
 ## Phase 5 - US4: Reports, Teams Review, and Approval

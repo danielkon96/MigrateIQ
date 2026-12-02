@@ -71,8 +71,8 @@
 **Requirements:** REQ-007, REQ-008, REQ-009, REQ-022, REQ-036.  
 **Prerequisites:** P2.1, P2.2, P2.3.
 
-- [ ] T017 [US2] [Plan:3.1] Implement one explained six-R strategy per accepted workload, with evidence, confidence, and provisional review for gaps, in `src/migrateiq/classification.py`. Additional dependencies: none.
-- [ ] T018 [US2] [Plan:3.1] Implement evidenced lifecycle, measured oversizing, and observed coupling findings with severity/impact/mitigation in `src/migrateiq/analysis/risks.py`; preserve uncertainty and avoid snapshot-only retirement claims. Additional dependencies: T017.
+- [x] T017 [US2] [Plan:3.1] Implement one explained six-R strategy per accepted workload, with evidence, confidence, and provisional review for gaps, in `src/migrateiq/classification.py`. Evidence: 300 local provisional recommendations with evidence and low-confidence rationale; test_recommendations passes.
+- [x] T018 [US2] [Plan:3.1] Implement evidenced lifecycle, measured oversizing, and observed coupling findings with severity/impact/mitigation in `src/migrateiq/analysis/risks.py`; preserve uncertainty and avoid snapshot-only retirement claims. Evidence: planted OS/SQL/oversizing/coupling tests pass; no retirement inference.
 - [ ] T019 [US2] [Plan:3.1] Connect profile/classify computation through Code Interpreter and grounding through knowledge search in `src/migrateiq/agent/tools.py`, validating structured revision-bound results without adding top-level tools. Additional dependencies: T017, T018.
 
 ### P3.2 - Build dependency-aware migration waves
@@ -80,8 +80,8 @@
 **Requirements:** REQ-005, REQ-008, REQ-010, REQ-011.  
 **Prerequisites:** P2.1, P3.1.
 
-- [ ] T020 [US2] [Plan:3.2] Implement dependency direction, inseparable groups, deterministic cycle grouping, stable ordering, and provenance in `src/migrateiq/analysis/dependencies.py`. Additional dependencies: none.
-- [ ] T021 [US2] [Plan:3.2] Implement wave assignment, prerequisites, locks, and visible unresolved/unsatisfiable constraints in `src/migrateiq/analysis/waves.py`. Additional dependencies: T020.
+- [x] T020 [US2] [Plan:3.2] Implement dependency direction, inseparable groups, deterministic cycle grouping, stable ordering, and provenance in `src/migrateiq/analysis/dependencies.py`. Evidence: protected ERP component, reversed-edge stability and source provenance tests pass.
+- [x] T021 [US2] [Plan:3.2] Implement wave assignment, prerequisites, locks, and visible unresolved/unsatisfiable constraints in `src/migrateiq/analysis/waves.py`. Evidence: ERP wave-3 moves dependent VM to wave 4; conflicting locks remain visible; no-map schedules provisional.
 - [ ] T022 [US2] [Plan:3.2] Integrate wave results and evidence-backed explanations in `src/migrateiq/agent/tools.py`; disclose provisional grouping without a dependency map. Additional dependencies: T021.
 
 ## Phase 4 - US3: Deterministic Sizing and Defensible Pricing

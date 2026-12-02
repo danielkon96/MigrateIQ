@@ -11,6 +11,7 @@ verified implementation outputs only; parent live deployment gates remain unsati
 | 1 | `.venv\Scripts\python.exe -m pytest -q`; `-m ruff check .` | 1 passed; lint passed; Functions health import works |
 | 2 | same test/lint commands | 11 passed; lint passed; both 300-row profiles reconcile, explicit malformed/duplicate/encoding/limit rejection, CAS race, failed-stage resumption, citation/safety denial, telemetry redaction and local expiry |
 | 2 | generator; `scripts\index_guidance.py --validate` | generated synthetic fixtures; 5 local curated evidence records validated; Azure indexing false |
+| 3 | canonical pytest/lint | 14 passed; lint passed. 300 cited provisional strategies; planted lifecycle/SQL/measured-oversizing/coupling findings; deterministic protected groups, lock conflicts and four-tool rejection verified. Fixed evidence ordering exposed by reversed-edge test. Hosted Code Interpreter remains blocked. |
 
 Phase 2 repairs before commit: corrected SQL insert arity; assigned short pytest IDs
 to oversized byte parameters to avoid Windows environment-variable length limits.

@@ -1,0 +1,29 @@
+Implemented solution overview
+
+What we built
+
+MigrateIQ is an advisory migration assessor for partner architects. It takes an RVTools or Azure Migrate style CSV inventory and produces a reviewed, cited Azure migration assessment, with approved Word and Excel deliverables. For the demo we used a 300-VM manufacturing estate. The system profiles the estate and assigns a six-R strategy to every workload. It finds lifecycle, oversizing and coupling risks, builds dependency-aware migration waves, recommends right-sized targets, and prices them. An architect can change the plan in a confirmed review step and re-approve a specific revision. The agent only advises. It never migrates workloads, and nothing is sent to a customer automatically.
+
+Key achievements
+
+Every one of the 300 source rows gets a traceable disposition, and 299 of them carry measured utilization. Each of the six planted findings is detected with a source row and a dated citation. The findings are one end-of-support operating system, one end-of-support SQL Server, one measured oversizing case, and three tightly coupled ERP servers. A cycle in the ERP dependencies is kept together and never split. When we confirmed "move the ERP cluster to wave 3", the cluster moved from wave 1 to 3 and its dependent VM from wave 2 to 4. That change created a new revision, invalidated the earlier approval immediately, and regenerated the costs and both reports. Costs use decimal arithmetic with reservation amortization and reconcile to the cent. Unknown prices stay unpriced, and Hybrid Benefit is never assumed. Word and Excel are generated from the same validated revision, so they always match. 36 automated tests pass, plus a golden evaluation on the 300-VM fixture. Locally, the draft took about 2.8 seconds and the override through to re-approved exports took about 3.9 seconds. Those are local timings, not cloud service levels.
+
+System architecture
+
+The target flow starts in Teams through Copilot Studio. A request goes to an authenticated Azure Functions API, which stores inputs and revisions in Blob Storage and runs stages from queues. A Foundry agent then orchestrates four stages: Profile, Classify, Size and Price, and Report. The architect reviews, overrides and approves, and then downloads the Word and Excel files. What exists in code today is the Python Functions app and an equivalent local server. It also has a deterministic analysis engine, a pricing engine, report generators, the review and approval workflow, and a switch between synthetic and cloud modes. Assessment state currently lives in a local database. The Foundry agent and the Teams connector are designed but not deployed.
+
+Azure components
+
+The Functions app is built and tested locally, with endpoints for intake, status, review, preview and confirm, approval and download. The Azure Retail Prices adapter is built, and a live probe returned Linux and Windows pay-as-you-go prices and Linux one- and three-year reservation prices for a Dsv5 VM size. Entra ID token validation covers tenant, audience and an allowlist of client apps. It is built but tested only with mocks. A Bicep template for private storage with a seven-day lifecycle is authored but not deployed. Blob and queue state, Key Vault, Application Insights, role assignments and the Copilot Studio connector are designed, and their adapters and deployment are still to do.
+
+Azure AI components
+
+The Foundry agent is defined as code with exactly four tools: Code Interpreter, pricing, knowledge search and report. It has versioned instructions and refuses to provision with any extra tool. That contract and its validation are built, but the hosted agent is not provisioned yet. Azure AI Content Safety is wired to check inputs and outputs and to fail closed. That wrapper is built and tested with mocks, but not connected to a live resource. For grounding, we curated a dated set of CAF, WAF, six-R and lifecycle guidance with canonical links. Azure AI Search over that guidance is the planned retrieval layer, and the live index is not built. The numbers come from deterministic Python, not from the model. The agent orchestrates them, and results are validated against the right assessment and revision.
+
+Operational highlights
+
+Starts are idempotent. Revisions are immutable, with optimistic concurrency so stale edits cannot overwrite newer work. Stages are resumable with bounded retries, and concurrent assessments are isolated from each other. For security, caller identity is verified independently of chat input. Uploaded content, including prompt-injection phrases and spreadsheet formulas, is treated as untrusted. The tools cannot act on customer environments. Telemetry is correlated and leaves out raw inventories, credentials and prompts. Synthetic data expires after seven days, with scoped cleanup. For repeatability there is a .env switch between synthetic and cloud modes. A preflight command checks settings and live connections. There is also a golden evaluation runner and setup and operations documentation.
+
+Current status and next steps
+
+The deterministic engine, reports, review workflow and local API are complete and tested. The cloud wiring is written but not yet proven against a real tenant, and no Azure resources are provisioned. The remaining work is Blob and queue storage, Foundry agent provisioning, a live Search index, publishing the Copilot Studio agent, and a live acceptance run in a sandbox. If you deploy any of those before you submit, update this section so the write-up matches what is actually running.

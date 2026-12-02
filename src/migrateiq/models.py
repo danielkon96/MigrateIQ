@@ -58,6 +58,7 @@ class Inventory(Model):
     workloads: list[Workload]
     dispositions: list[Disposition]
     findings: list[str] = Field(default_factory=list)
+    source_rows: list[dict] = Field(default_factory=list)
 
 
 class Edge(Model):
@@ -92,6 +93,12 @@ class Assumptions(Model):
     minimum_memory_gib: Decimal = Field(default=Decimal("8"), gt=0, le=256)
     ahb_eligible: bool | None = None
     ahb_basis: str | None = None
+
+    @classmethod
+    def configured(cls):
+        from migrateiq.settings import config
+        defaults = config("assessment-defaults")
+        return cls.model_validate({key: value for key, value in defaults.items() if key in cls.model_fields})
 
 
 class Artifact(Model):

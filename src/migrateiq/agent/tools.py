@@ -6,6 +6,8 @@ from migrateiq.classification import classify
 from migrateiq.knowledge import retrieve
 from migrateiq.models import Revision
 from migrateiq.pricing.scenarios import PriceProvider, calculate
+from migrateiq.security import Principal, authorize
+from migrateiq.storage import Store
 
 
 def local_profile(revision: Revision) -> Revision:
@@ -37,3 +39,40 @@ def local_price(revision: Revision, provider: PriceProvider) -> Revision:
     revision.costs = calculate(revision.inventory.workloads, revision.sizing, revision.waves["assignments"],
                                revision.assumptions, provider)
     return revision
+
+
+class LocalToolRegistry:
+    """Four locally implemented handlers; not a hosted Code Interpreter integration."""
+
+    def __init__(self, store: Store, actor: Principal, provider: PriceProvider):
+        authorize(actor, "architect")
+        self.store, self.actor, self.provider = store, actor, provider
+
+    def _revision(self, reference: dict) -> Revision:
+        if set(reference) != {"assessment_id", "revision"} or type(reference["revision"]) is not int:
+            raise ValueError("Only a validated revision reference is accepted")
+        from migrateiq.orchestration import result
+        revision = result(self.store, reference["assessment_id"], self.actor.subject)
+        return validate_tool_result(reference, revision)
+
+    def code_interpreter(self, reference: dict, stage: str) -> dict:
+        revision = self._revision(reference)
+        if stage not in ("Profile", "Classify"):
+            raise ValueError("Only versioned local profile/classify helpers allowed; no code/path input")
+        output = local_profile(revision) if stage == "Profile" else local_classify(revision)
+        return {"assessment_id": output.assessment_id, "revision": output.revision,
+                "mode": "local-helper-not-hosted-interpreter",
+                "profile": output.profile, "recommendations": output.recommendations}
+
+    def pricing(self, reference: dict) -> dict:
+        return local_price(self._revision(reference), self.provider).costs
+
+    def knowledge_search(self, reference: dict) -> list[dict]:
+        return [c.model_dump(mode="json") for c in self._revision(reference).evidence]
+
+    def report(self, reference: dict) -> list[dict]:
+        from migrateiq.reports.publish import publish
+        return [a.model_dump(mode="json") for a in publish(self.store, self._revision(reference))]
+
+    def handlers(self) -> dict:
+        return {name: getattr(self, name) for name in ("code_interpreter", "pricing", "knowledge_search", "report")}

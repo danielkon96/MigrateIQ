@@ -14,6 +14,11 @@ verified implementation outputs only; parent live deployment gates remain unsati
 | 3 | canonical pytest/lint | 14 passed; lint passed. 300 cited provisional strategies; planted lifecycle/SQL/measured-oversizing/coupling findings; deterministic protected groups, lock conflicts and four-tool rejection verified. Fixed evidence ordering exposed by reversed-edge test. Hosted Code Interpreter remains blocked. |
 | 4 | canonical pytest/lint | 19 passed; lint passed. Sizing constraints, allocation-only mode, measured-only comparison, unknown AHB, decimal amortization, partial subtotals, stale and ambiguous rate rejection, pagination origin guard verified. |
 | 4 | public RetailPrices adapter probe (2026-12-02 UTC) | eastus Standard_D2s_v5: Linux PAYG 0.096 USD/hour; Windows PAYG 0.188 USD/hour; Linux RI1 total 519 USD /12 months; Linux RI3 total 997 USD /36 months. Linux meter 36cc2454-47d7-517f-884f-be4d6b7efa55; Windows meter d4b523b9-2068-577b-a861-be97bdc7c52d. All uniquely matched; no credentials used. This public probe is NOT part of the connection-free demo. |
+| 5 | canonical pytest/lint; Functions registration | 25 passed in 18.51s; lint passed; 3 Functions HTTP entry points registered. Word/Excel reopened successfully; current approved revision metadata consistent, ERP confirmation invalidates old approval, parallel confirmations yield one winner, formula-like strings remain inert, unrelated identity denied. |
+| 5 | three loopback runtime HTTP journeys | Intake/idempotency/status/pricing; preview/confirmation/reapproval/binary downloads; two concurrent isolated runs. Missing/bad credentials and bad uploads explicitly rejected. Local test identities only, not Entra or Teams proof. |
+
+Phase 5 repair: Functions disallows two HTTP triggers on one function; split root intake
+and scoped actions into separately registered entry points. Tests import and enumerate them.
 
 Phase 2 repairs before commit: corrected SQL insert arity; assigned short pytest IDs
 to oversized byte parameters to avoid Windows environment-variable length limits.

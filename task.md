@@ -112,10 +112,10 @@
 **Requirements:** REQ-008, REQ-016, REQ-018, REQ-019, REQ-022, REQ-023, REQ-032, REQ-039, REQ-040.  
 **Prerequisites:** P3.1, P3.2, P4.2.
 
-- [ ] T030 [US4] [Plan:5.1] Define brandable settings in `config/report-branding.json` and one validated revision-bound export view with consistent citations, rounding, and comparison scope in `src/migrateiq/reports/view.py`. Additional dependencies: none.
-- [ ] T031 [US4] [Plan:5.1] Generate readable Word business-case sections, cited evidence, limitations, completeness labels, and draft/approved status in `src/migrateiq/reports/word.py`. Additional dependencies: T030.
-- [ ] T032 [US4] [Plan:5.1] Generate all required Excel sheets with row provenance, consistent totals, readable formatting, and inert untrusted cell values in `src/migrateiq/reports/excel.py`. Additional dependencies: T030.
-- [ ] T033 [US4] [Plan:5.1] Implement revision-scoped publication, protected downloads, explicit expired/stale handling, and current-approval gating in `src/migrateiq/reports/publish.py`. Additional dependencies: T031, T032.
+- [x] T030 [US4] [Plan:5.1] Define brandable settings in `config/report-branding.json` and one validated revision-bound export view with consistent citations, rounding, and comparison scope in `src/migrateiq/reports/view.py`. Evidence: shared validated view checks coverage, citations, constraints and decimal reconciliation before either format.
+- [x] T031 [US4] [Plan:5.1] Generate readable Word business-case sections, cited evidence, limitations, completeness labels, and draft/approved status in `src/migrateiq/reports/word.py`. Evidence: test_review_reports opens generated documents, checks APPROVED marker; full local demo evidence recorded in Phase 6.
+- [x] T032 [US4] [Plan:5.1] Generate all required Excel sheets with row provenance, consistent totals, readable formatting, and inert untrusted cell values in `src/migrateiq/reports/excel.py`. Evidence: source fields/dispositions retained, workbook opens, same-revision status verified, all cells checked for formula injection.
+- [x] T033 [US4] [Plan:5.1] Implement revision-scoped publication, protected downloads, explicit expired/stale handling, and current-approval gating in `src/migrateiq/reports/publish.py`. Evidence: local authenticated HTTP/API tests deny unapproved/stale/cross-identity access; local expiry tested. Azure access remains blocked.
 - [ ] T046 [US4] [Plan:5.1] Register the revision-reference-only report tool in `src/migrateiq/agent/tools.py`; publish both formats with consistent comparisons/disclosures and verify all four declared tools are implemented. Additional dependencies: T033.
 
 ### P5.2 - Complete Teams review, overrides, and final approval
@@ -124,7 +124,7 @@
 **Prerequisites:** P2.2, P2.3, P3.2, P4.2, P5.1.
 
 - [ ] T034 [US4] [Plan:5.2] Implement authorized start/status/review/override/approval/download actions with independent identity/ownership/revision checks in `src/migrateiq/api.py`. Additional dependencies: none.
-- [ ] T035 [US4] [Plan:5.2] Implement change preview/confirmation, actor/time/reason/before/after audit, optimistic concurrency, dependency checks, new revisions, and approval invalidation in `src/migrateiq/review.py`. Additional dependencies: T034.
+- [x] T035 [US4] [Plan:5.2] Implement change preview/confirmation, actor/time/reason/before/after audit, optimistic concurrency, dependency checks, new revisions, and approval invalidation in `src/migrateiq/review.py`. Evidence: local service/runtime tests confirm expanded ERP change, actor/time/reason audit, CAS race winner and immediate superseded-approval gating. T034 Entra integration remains blocked.
 - [ ] T036 [US4] [Plan:5.2] Export Copilot topics/actions under `copilot/`; document publication in `copilot/README.md` and connect upload, progress, evidence, confirmed overrides, approval, and downloads to live actions. Additional dependencies: T035.
 - [ ] T037 [US4] [Plan:5.2] Connect confirmed changes to recalculation/regeneration in `src/migrateiq/orchestration.py`; immediately gate superseded approvals, require reapproval, and never auto-message customers. Additional dependencies: T035, T036.
 

@@ -60,12 +60,15 @@ def parse_inventory(data: bytes, kind: str, filename: str) -> Inventory:
     result = Inventory(profile=kind, file_sha256=digest, workloads=[], dispositions=[])
     seen: set[str] = set()
     for number, row in enumerate(rows, 2):
+        result.source_rows.append({"record": number, "values": {str(k): v for k, v in row.items()}})
         try:
             if None in row or any(value is None for value in row.values()):
                 raise ValueError("Row has too many/few fields")
             values: dict = {key: (row.get(column) or "").strip() for key, column in mapping.items()}
             if any(not values[key] for key in REQUIRED):
                 raise ValueError("Required field is empty")
+            if any(not text.isascii() for text in values.values()):
+                raise ValueError("English-only interchange profile requires ASCII labels")
             values["synthetic"] = True
             for key in ("cpu_percent", "memory_percent", "sql_version"):
                 values[key] = values[key] or None

@@ -1,0 +1,18 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "MigrateIQ advisory action contract - publication not verified",
+    "version": "0.1.0"
+  },
+  "servers": [{"url":"https://REPLACE-WITH-VERIFIED-ENTRA-PROTECTED-BACKEND/api"}],
+  "security": [{"entra": ["Assessment.Access"]}],
+  "paths": {
+    "/assessments": {"post": {"operationId":"startAssessment","requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["inventory_base64","profile","idempotency_key"],"properties":{"inventory_base64":{"type":"string","format":"byte"},"dependencies_base64":{"type":"string","format":"byte"},"profile":{"type":"string","enum":["rvtools","azure-migrate"]},"idempotency_key":{"type":"string"}}}}}},"responses":{"202":{"description":"Queued assessment reference"}}}},
+    "/assessments/{id}/{action}": {
+      "parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}},{"name":"action","in":"path","required":true,"schema":{"type":"string"}}],
+      "get":{"operationId":"inspectAssessment","responses":{"200":{"description":"Status, review or pricing"}}},
+      "post":{"operationId":"reviewAssessment","requestBody":{"content":{"application/json":{"schema":{"type":"object"}}}},"responses":{"200":{"description":"Preview, approval or binary download"},"202":{"description":"Confirmed revision queued"},"409":{"description":"Stale revision"}}}
+    }
+  },
+  "components":{"securitySchemes":{"entra":{"type":"oauth2","flows":{"authorizationCode":{"authorizationUrl":"https://login.microsoftonline.com/REPLACE-TENANT/oauth2/v2.0/authorize","tokenUrl":"https://login.microsoftonline.com/REPLACE-TENANT/oauth2/v2.0/token","scopes":{"Assessment.Access":"Delegated architect assessment access"}}}}}}
+}

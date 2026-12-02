@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "status": "design-contract-not-a-published-solution-export",
+  "topics": [
+    {"name":"Start","action":"POST /assessments","steps":["Authenticate architect","Show synthetic-only policy","Obtain supported CSV via verified authenticated upload","Use unique idempotency key","Return reference and poll status"]},
+    {"name":"Progress","action":"GET /assessments/{id}/status"},
+    {"name":"Evidence","action":"GET /assessments/{id}/review","steps":["Display limitations, citations, price scope and revision"]},
+    {"name":"Override","steps":["Parse wave/strategy/target/assumptions change","POST preview with revision and reason","Display expanded protected groups, dependency impacts and approval invalidation","Require explicit confirmation","POST confirm using server token","Poll recalculation; never fabricate success"]},
+    {"name":"Approve","action":"POST /assessments/{id}/approve","steps":["Display exact current revision and limitations","Require human approval"]},
+    {"name":"Download","action":"POST /assessments/{id}/download","steps":["Require current revision approval for final=true","Return protected binary Word/Excel","Never auto-message a customer"]}
+  ]
+}

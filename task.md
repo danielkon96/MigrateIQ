@@ -29,9 +29,9 @@
 **Requirements:** REQ-023, REQ-024, REQ-025, REQ-026, REQ-031, REQ-032, REQ-035, REQ-037.  
 **Prerequisite:** P1.1 passes.
 
-- [ ] T004 [Plan:1.2] Bootstrap `function_app.py`, pinned `pyproject.toml`, `host.json`, and non-secret `local.settings.example.json`; extend `.gitignore` for secrets and generated assessment files. Additional dependencies: none.
+- [x] T004 [Plan:1.2] Bootstrap `function_app.py`, pinned `pyproject.toml`, `host.json`, and non-secret `local.settings.example.json`; extend `.gitignore` for secrets and generated assessment files. Evidence: Phase 1 import/health test and lint pass locally; cloud hosting remains gated.
 - [ ] T005 [Plan:1.2] Define resources, identities, least-privilege RBAC, private containers, and lifecycle settings in `infra/main.bicep` and `azure.yaml`; verify an operator-approved sandbox deployment. Additional dependencies: T004.
-- [ ] T006 [Plan:1.2] Configure pricing, sizing, English-only locale, file/row limits, seven-day synthetic retention, safety, branding, and synthetic-only policy in `config/assessment-defaults.json` and `docs/setup.md`. Additional dependencies: T005.
+- [x] T006 [Plan:1.2] Configure pricing, sizing, English-only locale, file/row limits, seven-day synthetic retention, safety, branding, and synthetic-only policy in `config/assessment-defaults.json` and `docs/setup.md`. Evidence: local configuration tests; T005 live activation remains blocked under the documented fallback.
 
 ## Phase 2 - Foundational Intake, Execution, and Grounding
 
@@ -40,10 +40,10 @@
 **Requirements:** REQ-002, REQ-003, REQ-004, REQ-005, REQ-026.  
 **Prerequisite:** P1.2.
 
-- [ ] T007 [Plan:2.1] Define validated assessment, inventory, dependency, result, citation, and artifact structures with ownership, revision, provenance, units, completeness, and unknown states in `src/migrateiq/models.py`. Additional dependencies: none.
-- [ ] T008 [Plan:2.1] Implement both CSV adapters, encoding/size/row limits, unit validation, explicit row dispositions, duplicate handling, and optional dependency-map validation in `src/migrateiq/intake.py`; document accepted columns in `docs/input-formats.md`. Additional dependencies: T007.
-- [ ] T009 [Plan:2.1] Implement reconcilable estate counts/resources and measured-versus-allocated utilization coverage in `src/migrateiq/analysis/profile.py`. Additional dependencies: T008.
-- [ ] T010 [Plan:2.1] Create a repeatable approximately 300-VM manufacturing fixture with ERP, SQL, planted risks, and malformed/missing-evidence variants in `scripts/generate_synthetic_inventory.py` and `data/synthetic/golden-manifest.json`. Additional dependencies: T007, T008, T009.
+- [x] T007 [Plan:2.1] Define validated assessment, inventory, dependency, result, citation, and artifact structures with ownership, revision, provenance, units, completeness, and unknown states in `src/migrateiq/models.py`. Evidence: Phase 2 validated intake/revision round trips; local scope only.
+- [x] T008 [Plan:2.1] Implement both CSV adapters, encoding/size/row limits, unit validation, explicit row dispositions, duplicate handling, and optional dependency-map validation in `src/migrateiq/intake.py`; document accepted columns in `docs/input-formats.md`. Evidence: test_intake validates both 300-row profiles and rejection cases.
+- [x] T009 [Plan:2.1] Implement reconcilable estate counts/resources and measured-versus-allocated utilization coverage in `src/migrateiq/analysis/profile.py`. Evidence: 300 accepted, 299 measured; resource sums reconciled in test_intake.
+- [x] T010 [Plan:2.1] Create a repeatable approximately 300-VM manufacturing fixture with ERP, SQL, planted risks, and malformed/missing-evidence variants in `scripts/generate_synthetic_inventory.py` and `data/synthetic/golden-manifest.json`. Evidence: generator executed; both profiles, malformed and allocation-only files generated; normalization tests pass.
 
 ### P2.2 - Persist versioned runs and orchestrate resumable stages
 

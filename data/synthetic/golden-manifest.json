@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "generator": "scripts/generate_synthetic_inventory.py",
+  "count": 300,
+  "erp_group": ["vm-001", "vm-002", "vm-003"],
+  "lifecycle_os": ["vm-001"],
+  "lifecycle_sql": ["vm-010"],
+  "measured_oversizing": ["vm-004"],
+  "allocation_only": ["vm-300"],
+  "dependency_consumer": "vm-005",
+  "dependency_prerequisite": "vm-001",
+  "malformed_variant": {"accepted": 300, "rejected": 1},
+  "missing_measurements_variant": {"measured_both": 0, "comparisons": 0}
+}

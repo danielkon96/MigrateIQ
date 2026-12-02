@@ -1,0 +1,11 @@
+{
+  "version": "2026-12-01-editorial-v1",
+  "owner": "sandbox architect; refresh before each pilot and monthly",
+  "sources": [
+    {"id":"caf-six-r","title":"CAF migration strategy editorial summary","url":"https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/digital-estate/5-rs-of-rationalization","version":"editorial-v1","retrieved":"2026-12-01","owner":"sandbox architect","passage":"Local six-R vocabulary: rehost, replatform, refactor, repurchase, retain, retire. This is an editorial mapping, not a quotation or vendor certification. Incomplete evidence requires architect review."},
+    {"id":"waf-reliability","title":"WAF reliability editorial summary","url":"https://learn.microsoft.com/en-us/azure/well-architected/reliability/","version":"editorial-v1","retrieved":"2026-12-01","owner":"sandbox architect","passage":"Understand workload dependencies and resilience requirements. Validate sequencing and coupled components with the workload owner before migration."},
+    {"id":"windows-2012","title":"Windows Server 2012 R2 lifecycle","url":"https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2","version":"standard-support-end-2023-10-10","retrieved":"2026-12-01","owner":"sandbox architect","passage":"Windows Server 2012 R2 standard extended support ended 2023-10-10. ESU entitlement is unknown; validate separately. Do not equate standard-support expiry with proven absence of security coverage."},
+    {"id":"sql-2014","title":"SQL Server 2014 lifecycle","url":"https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2014","version":"standard-support-end-2024-07-09","retrieved":"2026-12-01","owner":"sandbox architect","passage":"SQL Server 2014 standard extended support ended 2024-07-09. ESU/contract coverage is unknown; validate entitlement before planning."},
+    {"id":"waf-cost","title":"WAF cost optimization editorial summary","url":"https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/","version":"editorial-v1","retrieved":"2026-12-01","owner":"sandbox architect","passage":"Match resources to supplied demand evidence. Snapshot averages are not peaks or performance guarantees. Allocation-only inventory cannot establish measured right-sizing savings."}
+  ]
+}

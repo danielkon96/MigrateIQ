@@ -111,3 +111,9 @@ explicit operator approval and a budget.
 
 No workload migration, customer messaging, real-data intake, license entitlement decision,
 TCO/ROI promise, production SLA, or service-residency guarantee is included.
+## Product vision
+
+The following describes the intended product, not the current implementation:
+
+MigrateIQ is an AI agent built on Azure AI Foundry that turns a raw server inventory (RVTools or Azure Migrate export) into a complete, defensible cloud migration plan in hours instead of weeks. It classifies every workload using the 6R framework, groups servers into dependency-based migration waves, right-sizes VMs from utilization data, prices the Azure target with the public Azure Retail Prices API, flags risks such as end-of-support software, and generates a Word business case and Excel wave plan with every recommendation cited back to the source data and Microsoft guidance. A partner architect stays in control, reviewing and overriding recommendations in Teams before anything goes to the customer.
+For partners, MigrateIQ becomes a packaged, fixed-fee “Rapid Migration Assessment” offer that shortens the path from first meeting to signed migration deal and creates a repeatable Azure consumption pipeline. It is deliberately scoped to be buildable in the three-week HTB window using a small set of Microsoft services and fully synthetic data.
